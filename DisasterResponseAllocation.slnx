@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DisasterResponseAllocation/DisasterResponseAllocation.vcxproj" Id="32c2cd9d-ace7-46b3-91f3-e0c8594e033c" />
+</Solution>
