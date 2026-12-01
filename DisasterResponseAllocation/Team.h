@@ -15,7 +15,7 @@ private:
 public:
 
 	// Constructor (team default status = "Available")
-	// Possible status values: "Available", "En route", "On scene"
+	// Possible status values: "Available", "Dispatched", "On scene"
 	Team(string name, string location, string status = "Available");
 
 	// Getters

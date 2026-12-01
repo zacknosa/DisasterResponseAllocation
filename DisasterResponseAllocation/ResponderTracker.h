@@ -4,6 +4,7 @@
 #include <vector>
 #include <unordered_map>
 #include "Team.h"
+#include "AdjacencyGraph.h"
 using namespace std;
 
 class ResponderTracker
@@ -37,4 +38,7 @@ public:
 
 	// Returns the number of teams.
 	int size() const;
+
+	// Dispatches the nearest available response team to the incidentCounty. Returns the team name or empty string if no team can reach it
+	string dispatchNearest(const AdjacencyGraph& graph, const string& incidentCounty);
 };
