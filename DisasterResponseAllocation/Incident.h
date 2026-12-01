@@ -9,39 +9,34 @@ private:
 
 	// Variables
 	int id;
-	string eventType;
 	string location;
 	int fatalities;
 	int injuries;
-	int severity;
+	int monetaryDamage;
+	string eventType;
 	double priorityScore;
-	string status;
+
+	// Calculate priority score based on fatalities, injuries, monatary damage, and event type.
+	void calculatePriorityScore();
 
 public:
 	
 	// Constructor
-	Incident(int id, string eventType, string location, int fatalities, int injuries, int severity);
+	Incident(int id, string eventType, string location, int fatalities, int injuries, int monetaryDamage);
 	
 	// Getters
 	int getId() const;
-	string getEventType() const;
 	string getLocation() const;
 	int getFatalities() const;
 	int getInjuries() const;
-	int getSeverity() const;
+	int getMonetaryDamage() const;
 	double getPriorityScore() const;
-	string getStatus() const;
+	string getEventType() const;
 	
 	// Setters
-	void setId(int id);
-	void setEventType(string eventType);
 	void setLocation(string location);
 	void setFatalities(int fatalities);
 	void setInjuries(int injuries);
-	void setSeverity(int severity);
-	void setPriorityScore(double priorityScore);
-	void setStatus(string status);
-
-	// Calculate priority score based on severity, fatalities, and injuries
-	void calculatePriorityScore();
+	void setMonetaryDamage(int monetaryDamage);
+	void setEventType(string eventType);
 };

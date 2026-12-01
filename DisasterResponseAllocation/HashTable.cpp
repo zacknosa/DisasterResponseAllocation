@@ -25,6 +25,36 @@ int HashTable::hashFunction(int id) const
 	return id % capacity;
 }
 
+// Helper function to calculate the load factor
+double HashTable::loadFactor() const
+{
+	return static_cast<double>(incidentCount) / capacity;
+}
+
+// Helper function to resize the hash table
+void HashTable::rehash()
+{
+	// Double capacity
+	int newCapacity = capacity * 2;
+
+	// Create new buckets for rehash
+	vector<list<Incident>> newBuckets(newCapacity);
+
+	// Rehashing
+	for (const auto& bucket : buckets)
+	{
+		for (const Incident& incident : bucket)
+		{
+			int newIndex = incident.getId() % newCapacity;
+			newBuckets[newIndex].push_back(incident);
+		}
+	}
+
+	//Swap buckets and update capacity
+	buckets.swap(newBuckets);
+	capacity = newCapacity;
+}
+	
 // Add an incident to the hash table
 void HashTable::addIncident(const Incident& incident)
 {
@@ -42,6 +72,12 @@ void HashTable::addIncident(const Incident& incident)
 
 	buckets[index].push_back(incident);
 	incidentCount++;
+
+	// Check load factor
+	if (loadFactor() > 0.75)
+	{
+		rehash();
+	}
 }
 
 // Finds incident in the hash table and returns it.

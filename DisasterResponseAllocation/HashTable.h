@@ -13,6 +13,10 @@ private:
 	int incidentCount;
 
     int hashFunction(int id) const;
+	
+	// Resize helper functions
+	double loadFactor() const;
+	void rehash();
 
 public:
 	

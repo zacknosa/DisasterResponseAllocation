@@ -10,36 +10,41 @@ MaxHeap::MaxHeap()
 // Add an incident to the heap
 void MaxHeap::addIncident(const Incident& incident)
 {
+	// Create a new heap node for the incident
+	HeapNode newNode;
+	newNode.id = incident.getId();
+	newNode.priorityScore = incident.getPriorityScore();
+
 	// Add the incident to the end of the heap
-	incidentsHeap.push_back(incident);
+	incidentsHeap.push_back(newNode);
 
 	// Bubble up the incident to maintain the max-heap property
 	bubbleUp(incidentsHeap.size() - 1);
 }
 
-// Finds highest priority incident in the heap and returns it.
-Incident MaxHeap::getHighestPriority() const
+// Finds highest priority incident ID in the heap and returns it.
+int MaxHeap::getHighestPriority() const
 {
 	if (incidentsHeap.empty())
 	{
 		cout << "No incidents available." << endl;
-		return Incident(-1, "", "", 0, 0, 0);
+		return (-1);
 	}
 
-	return incidentsHeap[0];
+	return incidentsHeap[0].id;
 }
 
 // Finds highest priority incident in the heap, removes it from the heap, and returns it.
-Incident MaxHeap::dispatchIncident()
+int MaxHeap::dispatchIncident()
 {
 	if (incidentsHeap.empty())
 	{
 		cout << "No incidents available." << endl;
-		return Incident(-1, "", "", 0, 0, 0);
+		return -1;
 	}
 
-	// Store the highest priority incident
-	Incident highestPriorityIncident = incidentsHeap[0];
+	// Store the highest priority incident ID
+	int highestPriorityId = incidentsHeap[0].id;
 	
 	// Move the last incident to the root and remove the last element
 	incidentsHeap[0] = incidentsHeap.back();
@@ -51,11 +56,49 @@ Incident MaxHeap::dispatchIncident()
 		bubbleDown(0);
 	}
 
-	// Update the status of the dispatched incident
-	highestPriorityIncident.setStatus("Dispatched");
-
-	return highestPriorityIncident;
+	return highestPriorityId;
 }
+
+// Removes an incident from the heap by ID.
+void MaxHeap::removeIncident(int id)
+{
+	int indexToRemove = -1;
+	
+	// Find the index of the incident to remove
+	for (int i = 0; i < incidentsHeap.size(); ++i)
+	{
+		if (incidentsHeap[i].id == id)
+		{
+			indexToRemove = i;
+			break;
+		}
+	}
+	if (indexToRemove == -1)
+	{
+		cout << "Incident with ID " << id << " not found." << endl;
+		return;
+	}
+	
+	// Move the last incident to the index to remove and pop the last element
+	incidentsHeap[indexToRemove] = incidentsHeap.back();
+	incidentsHeap.pop_back();
+	
+	// Bubble down or up to maintain the max-heap property
+	if (indexToRemove < incidentsHeap.size())
+	{
+		int parentIndex = (indexToRemove - 1) / 2;
+
+		if (indexToRemove > 0 && incidentsHeap[indexToRemove].priorityScore > incidentsHeap[parentIndex].priorityScore)
+		{
+			bubbleUp(indexToRemove);
+		}
+		else
+		{
+			bubbleDown(indexToRemove);
+		}
+	}
+}
+
 
 // Checks for any incidents.
 bool MaxHeap::isEmpty() const
@@ -75,7 +118,8 @@ void MaxHeap::bubbleUp(int currIndex)
 	while (currIndex > 0)
 	{
 		int parentIndex = (currIndex - 1) / 2;
-		if (incidentsHeap[currIndex].getPriorityScore() > incidentsHeap[parentIndex].getPriorityScore())
+
+		if (incidentsHeap[currIndex].priorityScore > incidentsHeap[parentIndex].priorityScore)
 		{
 			swap(incidentsHeap[currIndex], incidentsHeap[parentIndex]);
 			currIndex = parentIndex;
@@ -101,13 +145,13 @@ void MaxHeap::bubbleDown(int currIndex)
 		int largestIndex = currIndex;
 
 		// Compare the current incident with its left children and find the largest
-		if ((leftChildIndex < size) && (incidentsHeap[leftChildIndex].getPriorityScore() > incidentsHeap[largestIndex].getPriorityScore()))
+		if ((leftChildIndex < size) && (incidentsHeap[leftChildIndex].priorityScore > incidentsHeap[largestIndex].priorityScore))
 		{
 			largestIndex = leftChildIndex;
 		}
 		
 		// Compare the current incident with its right children and find the largest
-		if ((rightChildIndex < size) && (incidentsHeap[rightChildIndex].getPriorityScore() > incidentsHeap[largestIndex].getPriorityScore()))
+		if ((rightChildIndex < size) && (incidentsHeap[rightChildIndex].priorityScore > incidentsHeap[largestIndex].priorityScore))
 		{
 			largestIndex = rightChildIndex;
 		}

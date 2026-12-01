@@ -65,8 +65,6 @@ Incident UnsortedList::dispatchIncident()
 	// Remove the highest priority incident from the list
 	incidents.erase(incidents.begin() + highestPiorityIndex);
 
-	dispatchedIncident.setStatus("Dispatched");
-
 	return dispatchedIncident;
 }
 
