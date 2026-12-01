@@ -31,6 +31,9 @@
     <ClCompile Include="HashTable.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
+    <ClCompile Include="StormDataCSVImporter.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Incident.h">
@@ -45,5 +48,13 @@
     <ClInclude Include="HashTable.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
+    <ClInclude Include="StormDataCSVImporter.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\Downloads\StormEvents_details-ftp_v1.0_d2019_c20261119.csv">
+      <Filter>Data</Filter>
+    </None>
   </ItemGroup>
 </Project>
