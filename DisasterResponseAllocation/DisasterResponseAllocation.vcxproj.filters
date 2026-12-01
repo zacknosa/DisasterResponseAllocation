@@ -28,6 +28,15 @@
     <ClCompile Include="MaxHeap.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
+    <ClCompile Include="AdjacencyGraph.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ResponderTracker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Team.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Incident.h">
@@ -39,5 +48,11 @@
     <ClInclude Include="MaxHeap.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
+    <ClInclude Include="AdjacencyGraph.h" />
+    <ClInclude Include="ResponderTracker.h" />
+    <ClInclude Include="Team.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv" />
   </ItemGroup>
 </Project>

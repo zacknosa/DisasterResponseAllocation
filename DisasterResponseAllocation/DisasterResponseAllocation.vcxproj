@@ -139,15 +139,24 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AdjacencyGraph.cpp" />
     <ClCompile Include="DisasterResponseAllocation.cpp" />
     <ClCompile Include="Incident.cpp" />
     <ClCompile Include="MaxHeap.cpp" />
+    <ClCompile Include="ResponderTracker.cpp" />
+    <ClCompile Include="Team.cpp" />
     <ClCompile Include="UnsortedList.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AdjacencyGraph.h" />
     <ClInclude Include="Incident.h" />
     <ClInclude Include="MaxHeap.h" />
+    <ClInclude Include="ResponderTracker.h" />
+    <ClInclude Include="Team.h" />
     <ClInclude Include="UnsortedList.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

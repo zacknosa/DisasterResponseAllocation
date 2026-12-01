@@ -109,5 +109,31 @@ int main()
     graph.closeRoad("OAKLAND", "GENESEE");
     printRoute("WAYNE", "GENESEE", graph.shortestPath("WAYNE", "GENESEE"));
 
+
+    // Example: Dispatch the nearest available team to an incident in WAYNE
+	// Incidents here are in order from highest priority to lowest, so the first incident is what gets dispatched first
+	cout << "\n--- Dispatching nearest available team to incidents ---" << endl;
+	MaxHeap incidentHeap;
+	incidentHeap.addIncident(Incident(1, "Flood", "WAYNE", 0, 5, 6));
+    incidentHeap.addIncident(Incident(2, "Wildfire", "GENESEE", 5, 10, 10));
+    incidentHeap.addIncident(Incident(3, "Hail", "OTTAWA", 0, 2, 4));
+    incidentHeap.addIncident(Incident(4, "Tornado", "INGHAM", 1, 6, 7));
+
+    while (!incidentHeap.isEmpty())
+    {
+        Incident incident = incidentHeap.dispatchIncident();
+		// Dispatch the nearest available team to the incident's location
+        string team = tracker.dispatchNearest(graph, incident.getLocation());
+
+        if (team.empty())
+        {
+			cout << "No available team to dispatch for " << incident.getEventType() << " in " << incident.getLocation() << " (priority: " << incident.getPriorityScore() << ")" << endl;
+        }
+        else
+		{
+			cout << "Dispatched team " << team << " to " << incident.getEventType() << " in " << incident.getLocation() << " (priority: " << incident.getPriorityScore() << ")" << endl;
+		}
+    }
+
     return 0;
 }
