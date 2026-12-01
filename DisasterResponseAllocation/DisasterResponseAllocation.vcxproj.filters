@@ -43,6 +43,9 @@
     <ClCompile Include="StormDataCSVImporter.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
+    <ClCompile Include="RoadNetworkImporter.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Incident.h">
@@ -63,9 +66,15 @@
     <ClInclude Include="StormDataCSVImporter.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
+    <ClInclude Include="RoadNetworkImporter.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv">
+      <Filter>Data</Filter>
+    </None>
+    <None Include="roads.csv">
       <Filter>Data</Filter>
     </None>
   </ItemGroup>
