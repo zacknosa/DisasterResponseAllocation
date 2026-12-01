@@ -145,6 +145,7 @@
     <ClCompile Include="Incident.cpp" />
     <ClCompile Include="MaxHeap.cpp" />
     <ClCompile Include="ResponderTracker.cpp" />
+    <ClCompile Include="RoadNetworkImporter.cpp" />
     <ClCompile Include="StormDataCSVImporter.cpp" />
     <ClCompile Include="Team.cpp" />
     <ClCompile Include="UnsortedList.cpp" />
@@ -155,12 +156,14 @@
     <ClInclude Include="Incident.h" />
     <ClInclude Include="MaxHeap.h" />
     <ClInclude Include="ResponderTracker.h" />
+    <ClInclude Include="RoadNetworkImporter.h" />
     <ClInclude Include="StormDataCSVImporter.h" />
     <ClInclude Include="Team.h" />
     <ClInclude Include="UnsortedList.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv" />
+    <None Include="roads.csv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
