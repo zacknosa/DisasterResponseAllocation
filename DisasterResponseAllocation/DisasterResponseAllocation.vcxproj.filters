@@ -37,6 +37,12 @@
     <ClCompile Include="Team.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="HashTable.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="StormDataCSVImporter.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Incident.h">
@@ -51,8 +57,16 @@
     <ClInclude Include="AdjacencyGraph.h" />
     <ClInclude Include="ResponderTracker.h" />
     <ClInclude Include="Team.h" />
+    <ClInclude Include="HashTable.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClInclude Include="StormDataCSVImporter.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv" />
+    <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv">
+      <Filter>Data</Filter>
+    </None>
   </ItemGroup>
 </Project>

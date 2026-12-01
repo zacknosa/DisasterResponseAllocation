@@ -7,6 +7,7 @@
 #include "Incident.h"
 #include "UnsortedList.h"
 #include "MaxHeap.h"
+#include "HashTable.h"
 #include "ResponderTracker.h"
 #include "AdjacencyGraph.h"
 using namespace std;
@@ -111,17 +112,30 @@ int main()
 
 
     // Example: Dispatch the nearest available team to an incident in WAYNE
-	// Incidents here are in order from highest priority to lowest, so the first incident is what gets dispatched first
+	// Expected dispatch order by priority score: Wildfire (2), Tornado (4), Flood (1), Hail (3)
 	cout << "\n--- Dispatching nearest available team to incidents ---" << endl;
 	MaxHeap incidentHeap;
-	incidentHeap.addIncident(Incident(1, "Flood", "WAYNE", 0, 5, 6));
-    incidentHeap.addIncident(Incident(2, "Wildfire", "GENESEE", 5, 10, 10));
-    incidentHeap.addIncident(Incident(3, "Hail", "OTTAWA", 0, 2, 4));
-    incidentHeap.addIncident(Incident(4, "Tornado", "INGHAM", 1, 6, 7));
+	HashTable incidentTable;
+
+	vector<Incident> incidents = {
+		Incident(1, "Flood", "WAYNE", 0, 5, 6),
+		Incident(2, "Wildfire", "GENESEE", 5, 10, 10),
+		Incident(3, "Hail", "OTTAWA", 0, 2, 4),
+		Incident(4, "Tornado", "INGHAM", 1, 6, 7)
+	};
+
+	// Heap decides which incident is next; hash table holds the full incident by ID
+	for (const Incident& incident : incidents)
+	{
+		incidentHeap.addIncident(incident);
+		incidentTable.addIncident(incident);
+	}
 
     while (!incidentHeap.isEmpty())
     {
-        Incident incident = incidentHeap.dispatchIncident();
+        int incidentId = incidentHeap.dispatchIncident();
+        Incident incident = incidentTable.searchIncident(incidentId);
+        incidentTable.removeIncident(incidentId);
 		// Dispatch the nearest available team to the incident's location
         string team = tracker.dispatchNearest(graph, incident.getLocation());
 
