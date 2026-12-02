@@ -37,6 +37,9 @@ public:
 	void closeRoad(const string& a, const string& b);
 	void openRoad(const string& a, const string& b);
 
+	// Returns true if a direct road exists between a and b
+	bool hasRoad(const string& a, const string& b) const;
+
 	// BFS
 	bool isReachable(const string& from, const string& to) const;
 

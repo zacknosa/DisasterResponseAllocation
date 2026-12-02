@@ -1,6 +1,3 @@
-// DisasterResponseAllocation.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
 #include <vector>
 #include <string>
@@ -260,6 +257,82 @@ void dispatchMenu(MaxHeap& heap, HashTable& table, ResponderTracker& tracker, co
     printRoute(startLocations[team], county, route);
 }
 
+// Case 6: asks user which team to release and marks it Available again so it can be dispatched
+// The team keeps its current location, only its status changes
+void releaseTeamMenu(ResponderTracker& tracker)
+{
+    string name = readUpper("Which team to release? (A, B, C, D): ");
+
+    if (!tracker.hasTeam(name))
+    {
+        cout << "No team named " << name << ". Choose A, B, C, or D." << endl;
+        return;
+    }
+
+    // Already free, so there is nothing to release
+    if (tracker.getTeam(name).getStatus() == "Available")
+    {
+        cout << "Team " << name << " is already available." << endl;
+        return;
+    }
+
+    tracker.updateStatus(name, "Available");
+    cout << "Team " << name << " has been released and is now available." << endl;
+}
+
+// Case 7: opens or closes the road between two counties and confirms the new state
+void simulateRoadMenu(AdjacencyGraph& graph)
+{
+    string from = readUpper("First county: ");
+    string to = readUpper("Second county: ");
+
+    // check if road exists between the two counties
+    if (!graph.hasRoad(from, to))
+    {
+        cout << "There is no road between " << from << " and " << to << "." << endl;
+        return;
+    }
+
+    cout << "\n1. Open road" << endl;
+    cout << "2. Close road" << endl;
+    int action = readInt("Select an action: ");
+
+    switch (action)
+    {
+    case 1:
+        graph.openRoad(from, to);
+        cout << "Road " << from << " <-> " << to << " is now open." << endl;
+        break;
+    case 2:
+        graph.closeRoad(from, to);
+        cout << "Road " << from << " <-> " << to << " is now closed." << endl;
+        break;
+    default:
+        cout << "Invalid action. No changes made." << endl;
+        break;
+    }
+}
+
+// Case 8: removes an incident from both the heap and the hash table by ID
+void removeIncidentMenu(MaxHeap& heap, HashTable& table)
+{
+    int id = readInt("Enter incident ID to remove: ");
+
+    // Confirm it exists first
+    Incident incident = table.searchIncident(id);
+    if (incident.getId() == -1)
+    {
+        cout << "Removal failed: no incident with ID " << id << "." << endl;
+        return;
+    }
+
+    // Remove from both heap and hash table
+    heap.removeIncident(id);
+    table.removeIncident(id);
+
+    cout << "Incident " << id << " removed successfully." << endl;
+}
+
 // Prints the list of menu options
 void printMenu()
 {
@@ -322,10 +395,16 @@ int main()
             dispatchMenu(incidentHeap, incidentTable, tracker, graph);
             break;
         case 5: // Check team statuses
+            printTeams(tracker);
+            break;
         case 6: // Release team
+            releaseTeamMenu(tracker);
+            break;
         case 7: // Simulate road status
+            simulateRoadMenu(graph);
+            break;
         case 8: // Remove incident
-            cout << "Not implemented yet." << endl;
+            removeIncidentMenu(incidentHeap, incidentTable);
             break;
         case 0:
             running = false;

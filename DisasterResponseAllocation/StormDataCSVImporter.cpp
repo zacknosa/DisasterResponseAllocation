@@ -43,7 +43,8 @@ int StormDataCSVImporter::parseDamage(const string& damageStr)
 	
 	char lastChar = damageStr.back();
 	int multiplier = 1;
-	
+	bool hasSuffix = true;
+
 	// Determine the multiplier based on the last character
 	if (lastChar == 'K' || lastChar == 'k')
 	{
@@ -60,10 +61,21 @@ int StormDataCSVImporter::parseDamage(const string& damageStr)
 		multiplier = 1000000000;
 	}
 
-	// Convert it to an integer
-	string numericPart = damageStr.substr(0, damageStr.size() - 1);
+	// No K/M/B suffix, so the whole string is the number (e.g. "0" or "1500")
+	else
+	{
+		hasSuffix = false;
+	}
+
+	// Only drop the last character when it is an actual suffix
+	string numericPart = hasSuffix ? damageStr.substr(0, damageStr.size() - 1) : damageStr;
+	if (numericPart.empty())
+	{
+		return 0;
+	}
+
 	int damageValue = stoi(numericPart) * multiplier;
-	
+
 	return damageValue;
 }
 
@@ -100,16 +112,25 @@ void  StormDataCSVImporter::importCSV(const string& filename, MaxHeap& heap, Has
 			continue;
 		}
 
-		int id = stoi(fields[7]);
-		string type = fields[12];
-		string location = fields[15];
-		int injuries = stoi(fields[20]) + stoi(fields[21]);
-		int fatalities = stoi(fields[22]) + stoi(fields[23]);
-		int damage = parseDamage(fields[24]);
-		
-		Incident incident(id, type, location, fatalities, injuries, damage);
+		// Should make reading more reliable
+		try
+		{
+			int id = stoi(fields[7]);
+			string type = fields[12];
+			string location = fields[15];
+			int injuries = stoi(fields[20]) + stoi(fields[21]);
+			int fatalities = stoi(fields[22]) + stoi(fields[23]);
+			int damage = parseDamage(fields[24]);
 
-		hashTable.addIncident(incident);
-		heap.addIncident(incident);
+			Incident incident(id, type, location, fatalities, injuries, damage);
+
+			hashTable.addIncident(incident);
+			heap.addIncident(incident);
+		}
+		catch (const exception&)
+		{
+			cout << "Skipping incident with invalid data (event id " << fields[7] << ")." << endl;
+			continue;
+		}
 	}
 }
