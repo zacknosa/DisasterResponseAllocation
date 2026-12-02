@@ -41,6 +41,17 @@ void AdjacencyGraph::openRoad(const string& a, const string& b)
 	setEdgeClosed(adj, b, a, false);
 }
 
+// Returns true if a direct road exists between a and b (regardless of open/closed)
+bool AdjacencyGraph::hasRoad(const string& a, const string& b) const
+{
+	if (adj.count(a) == 0) return false;
+	for (const Edge& edge : adj.at(a))
+	{
+		if (edge.neighbor == b) return true;
+	}
+	return false;
+}
+
 // BFS: is there any open path from 'from' to 'to'?
 bool AdjacencyGraph::isReachable(const string& from, const string& to) const
 {
