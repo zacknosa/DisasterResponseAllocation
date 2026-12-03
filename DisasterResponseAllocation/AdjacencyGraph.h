@@ -40,9 +40,6 @@ public:
 	// Returns true if a direct road exists between a and b
 	bool hasRoad(const string& a, const string& b) const;
 
-	// BFS
-	bool isReachable(const string& from, const string& to) const;
-
 	// Dijkstra: shortest route
 	PathResult shortestPath(const string& from, const string& to) const;
 

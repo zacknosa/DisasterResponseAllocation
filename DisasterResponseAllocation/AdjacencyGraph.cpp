@@ -1,6 +1,5 @@
 #include "AdjacencyGraph.h"
 #include <queue>
-#include <unordered_set>
 #include <climits>
 #include <algorithm>
 #include <functional>
@@ -49,39 +48,6 @@ bool AdjacencyGraph::hasRoad(const string& a, const string& b) const
 	{
 		if (edge.neighbor == b) return true;
 	}
-	return false;
-}
-
-// BFS: is there any open path from 'from' to 'to'?
-bool AdjacencyGraph::isReachable(const string& from, const string& to) const
-{
-	if (adj.count(from) == 0 || adj.count(to) == 0) return false;
-	if (from == to) return true;
-
-	unordered_set<string> visited;
-	queue<string> toVisit;
-
-	toVisit.push(from);
-	visited.insert(from);
-
-	while (!toVisit.empty())
-	{
-		string current = toVisit.front();
-		toVisit.pop();
-
-		// adj.at() because this method is const.
-		for (const Edge& edge : adj.at(current))
-		{
-			if (edge.closed) continue;              // can't use a closed road
-			if (visited.count(edge.neighbor)) continue;
-
-			if (edge.neighbor == to) return true;
-
-			visited.insert(edge.neighbor);
-			toVisit.push(edge.neighbor);
-		}
-	}
-
 	return false;
 }
 

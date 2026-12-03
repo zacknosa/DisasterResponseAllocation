@@ -43,33 +43,6 @@ void printTeams(const ResponderTracker& tracker)
     }
 }
 
-// Sends the nearest available team to each incident, highest priority first. If no team can respond then it stops and the rest of the incidents stay in the queue
-void dispatchIncidents(MaxHeap& heap, HashTable& table, ResponderTracker& tracker, const AdjacencyGraph& graph)
-{
-    cout << "\n--- Dispatching nearest available team to incidents ---" << endl;
-    while (!heap.isEmpty())
-    {
-        // Look at the top incident without removing it yet
-        int incidentId = heap.getHighestPriority();
-        Incident incident = table.searchIncident(incidentId);
-
-        string team = tracker.dispatchNearest(graph, incident.getLocation());
-        if (team.empty())
-        {
-            cout << "No available team for " << incident.getEventType() << " in " << incident.getLocation()
-                << " (priority: " << incident.getPriorityScore() << ")" << endl;
-            break;
-        }
-
-        // A team is dispatched to the incident, so the incident leaves the queue
-        heap.dispatchIncident();
-        table.removeIncident(incidentId);
-        cout << "Dispatched team " << team << " to " << incident.getEventType() << " in " << incident.getLocation()
-            << " (priority: " << incident.getPriorityScore() << ")" << endl;
-    }
-    cout << heap.size() << " incidents still waiting for a team" << endl;
-}
-
 // Reads a whole line of input. Exits cleanly if input ends (e.g. Ctrl+D)
 string readLine(const string& input)
 {

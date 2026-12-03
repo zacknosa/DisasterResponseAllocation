@@ -16,9 +16,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="DisasterResponseAllocation.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Incident.cpp">
       <Filter>ImportantClasses</Filter>
     </ClCompile>
@@ -28,23 +25,26 @@
     <ClCompile Include="MaxHeap.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
-    <ClCompile Include="AdjacencyGraph.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ResponderTracker.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Team.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="HashTable.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
-    <ClCompile Include="StormDataCSVImporter.cpp">
+    <ClCompile Include="AdjacencyGraph.cpp">
       <Filter>DataStructures</Filter>
     </ClCompile>
-    <ClCompile Include="RoadNetworkImporter.cpp">
+    <ClCompile Include="ResponderTracker.cpp">
       <Filter>DataStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="DisasterResponseAllocation.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="Team.cpp">
+      <Filter>DataStructures</Filter>
+    </ClCompile>
+    <ClCompile Include="StormDataCSVImporter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RoadNetworkImporter.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -64,10 +64,10 @@
       <Filter>DataStructures</Filter>
     </ClInclude>
     <ClInclude Include="StormDataCSVImporter.h">
-      <Filter>DataStructures</Filter>
+      <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="RoadNetworkImporter.h">
-      <Filter>DataStructures</Filter>
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

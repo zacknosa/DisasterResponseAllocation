@@ -11,7 +11,6 @@ Incident::Incident(int id, string eventType, string location, int fatalities, in
 	this->fatalities = fatalities;
 	this->injuries = injuries;
 	this->monetaryDamage = monetaryDamage;
-	this->eventType = eventType;
 	
 	calculatePriorityScore();
 }
