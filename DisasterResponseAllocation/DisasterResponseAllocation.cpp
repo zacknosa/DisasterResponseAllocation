@@ -11,6 +11,7 @@
 #include "AdjacencyGraph.h"
 #include "RoadNetworkImporter.h"
 #include "StormDataCSVImporter.h"
+#include "Benchmark.h"
 using namespace std;
 
 // Prints a shortest-path result as "A -> B -> C (distance)" or a no route message
@@ -318,6 +319,7 @@ void printMenu()
     cout << "6. Release team" << endl;
     cout << "7. Simulate road status" << endl;
     cout << "8. Remove incident" << endl;
+	cout << "9. Run benchmarks" << endl;
     cout << "0. Exit" << endl;
 }
 
@@ -379,12 +381,16 @@ int main()
         case 8: // Remove incident
             removeIncidentMenu(incidentHeap, incidentTable);
             break;
+		case 9: // Run benchmarks
+			Benchmark benchmark;
+			benchmark.runBenchmarking();
+			break;
         case 0:
             running = false;
             cout << "Exiting." << endl;
             break;
         default:
-            cout << "Invalid option. Choose 0-8." << endl;
+            cout << "Invalid option. Choose 0-9." << endl;
             break;
         }
     }

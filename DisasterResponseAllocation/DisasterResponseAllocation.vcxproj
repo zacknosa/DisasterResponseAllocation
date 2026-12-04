@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AdjacencyGraph.cpp" />
+    <ClCompile Include="Benchmark.cpp" />
     <ClCompile Include="DisasterResponseAllocation.cpp" />
     <ClCompile Include="HashTable.cpp" />
     <ClCompile Include="Incident.cpp" />
@@ -152,6 +153,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdjacencyGraph.h" />
+    <ClInclude Include="Benchmark.h" />
     <ClInclude Include="HashTable.h" />
     <ClInclude Include="Incident.h" />
     <ClInclude Include="MaxHeap.h" />
@@ -162,6 +164,7 @@
     <ClInclude Include="UnsortedList.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\..\..\..\Downloads\benchmark_incidents.csv" />
     <None Include="StormEvents_details-ftp_v1.0_d2019_c20261119.csv" />
     <None Include="roads.csv" />
   </ItemGroup>

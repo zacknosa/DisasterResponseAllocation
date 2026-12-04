@@ -16,6 +16,9 @@ public:
 	
 	// Add an incident to the list
 	void addIncident(const Incident& incident);
+
+	// Search for incident by ID
+	Incident searchIncident(int id) const;
 	
 	// Finds highest priority incident in the list and returns it.
 	Incident getHighestPriority() const;

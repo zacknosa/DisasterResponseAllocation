@@ -12,6 +12,22 @@ void UnsortedList::addIncident(const Incident& incident)
 	incidents.push_back(incident);
 }
 
+// Search for incident by ID
+Incident UnsortedList::searchIncident(int id) const
+{
+	for (const Incident& incident : incidents)
+	{
+		if (incident.getId() == id)
+		{
+			return incident;
+		}
+	}
+
+	// Return a default incident if not found
+	cout << "Incident with ID " << id << " not found." << endl;
+	return Incident(-1, "", "", 0, 0, 0);
+}
+
 // Finds highest priority incident in the list and returns it.
 Incident UnsortedList::getHighestPriority() const
 {
