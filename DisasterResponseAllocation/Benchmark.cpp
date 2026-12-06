@@ -210,9 +210,8 @@ void Benchmark::runBenchmarking()
 
 	while (!testHeap.isEmpty())
 	{
-		int id = testHeap.getHighestPriority();
+		int id = testHeap.dispatchIncident();
 		testTable.removeIncident(id);
-		testHeap.removeIncident(id);
 	}
 	end = steady_clock::now();
 
