@@ -82,10 +82,10 @@ void Benchmark::runBenchmarking()
 	switch (choice)
 	{
 	case 1:
-		count = 100;
+		count = 1000;
 		break;
 	case 2:
-		count = 1000;
+		count = 5000;
 		break;
 	case 3:
 		count = 10000;
