@@ -72,10 +72,11 @@ void Benchmark::runBenchmarking()
 	int choice;
 
 	cout << "\nWhich amount of incidents would you like to process?" << endl;
-	cout << "1. 100" << endl;
-	cout << "2. 1000" << endl;
+	cout << "1. 1000" << endl;
+	cout << "2. 5000" << endl;
 	cout << "3. 10000" << endl;
-	cout << "4. 100000" << endl << endl;
+	cout << "4. 50000" << endl;
+	cout << "5. 100000" << endl << endl;
 	cin >> choice;
 
 	switch (choice)
@@ -90,6 +91,9 @@ void Benchmark::runBenchmarking()
 		count = 10000;
 		break;
 	case 4:
+		count = 50000;
+		break;
+	case 5:
 		count = 100000;
 		break;
 	default:
