@@ -26,7 +26,7 @@ Instructions are created for Visual Studio for Windows with C++ development pack
 All datasets are automatically opened and preprocessed when the program is running and in need of them.
 
 # Sample input and output
-Beyond the screenshots below, more results and figures can be found and in repository.
+Screenshots of input, out, more results, and figures can be found in repository.
 
 # Report
 If you would like a in-depth report about problem statements, design choices, implementations, complexities, benchmarks, and more, a "report.pdf" is attached in the repository to be viewed.
